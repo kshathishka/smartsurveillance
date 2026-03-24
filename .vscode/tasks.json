@@ -1,0 +1,42 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "rename-branch-and-verify",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"branch",
+				"-m",
+				"test",
+				"&&",
+				"git",
+				"branch",
+				"--show-current",
+				"&&",
+				"git",
+				"status",
+				"--short",
+				"--branch"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "rename-branch-and-verify",
+			"type": "shell",
+			"command": "git branch -m test && git branch --show-current && git status --short --branch",
+			"isBackground": false
+		},
+		{
+			"label": "git-report-cvwdm",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/d",
+				"/c",
+				"git add -A && echo ====CMD: git status --short --branch==== && git status --short --branch && echo ====CMD: git diff --cached --name-status==== && git diff --cached --name-status && echo ====CMD: git diff --name-status==== && git diff --name-status && echo ====CMD: git ls-files --others --exclude-standard==== && git ls-files --others --exclude-standard && echo ====CMD: git log --oneline --decorate -n 10==== && git log --oneline --decorate -n 10 && echo ====CMD: git reflog --date=iso -n 10==== && git reflog --date=iso -n 10"
+			],
+			"isBackground": false
+		}
+	]
+}
